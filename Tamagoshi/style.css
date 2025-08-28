@@ -1,0 +1,522 @@
+:root {
+    --bg-color: #f0f4f8;
+    --container-bg: #ffffff;
+    --text-color: #333;
+    --modal-bg: rgba(0, 0, 0, 0.6);
+}
+
+.dark-theme {
+    --bg-color: #343a40;
+    --container-bg: #495057;
+    --text-color: #f8f9fa;
+    --modal-bg: rgba(0, 0, 0, 0.8);
+}
+
+.night {
+    --bg-color: #2c3e50;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url('./img/photo-1610479368542-c037939ead16.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    min-height: 100vh;
+    color: var(--text-color);
+    transition: background-color 0.3s ease;
+}
+
+.tamagotchi-container {
+    background-color: var(--container-bg);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    text-align: center;
+    width: 85%;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    border: 2px solid #ced4da;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+}
+
+.notifications-container {
+    background-color: var(--container-bg);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 10;
+}
+
+.notifications-container h2 {
+    margin: 0 0 8px 0;
+    font-size: 1.2em;
+    color: #007bff;
+}
+
+.notifications-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.notification {
+    background-color: #e9ecef;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 0.8em;
+    color: #333;
+    text-align: left;
+}
+
+h1 {
+    color: #007bff;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.tamagotchi-display {
+    background-color: #e9ecef;
+    border: 2px solid #adb5bd;
+    border-radius: 10px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.pet-mood {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    font-size: 1.5em;
+}
+
+.pet-image {
+    font-size: 4em;
+    transition: transform 0.3s ease-in-out;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.pet-name {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #34495e;
+    margin-top: 8px;
+}
+
+.status-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9em;
+    color: #555;
+}
+
+.status-icon {
+    min-width: 20px;
+    text-align: center;
+    font-size: 1em;
+}
+
+.status-value {
+    font-weight: bold;
+    color: #28a745;
+}
+
+.status-value.low {
+    color: #dc3545;
+}
+
+.progress-bar {
+    width: 100px;
+    height: 8px;
+    background-color: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.progress {
+    height: 100%;
+    background-color: #28a745;
+    transition: width 0.3s ease;
+}
+
+.progress.low {
+    background-color: #dc3545;
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.action-button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 3px 6px rgba(0, 123, 255, 0.2);
+    flex: 1 1 calc(33% - 8px);
+    max-width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.action-button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+.action-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.2);
+}
+
+.game-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.game-button {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8em;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    flex: 1 1 calc(33% - 8px);
+    max-width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.game-button:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+}
+
+.game-button.danger {
+    background-color: #dc3545;
+}
+
+.game-button.danger:hover {
+    background-color: #c82333;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: var(--modal-bg);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 300px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    text-align: center;
+}
+
+.modal-content p, .modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    color: #333;
+}
+
+.modal-content input {
+    padding: 6px;
+    margin-bottom: 8px;
+    width: 80%;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.modal-content .action-button {
+    background-color: #007bff;
+    padding: 6px 15px;
+    font-size: 0.9em;
+    max-width: 240px;
+    margin: 5px auto;
+}
+
+.minigame-board {
+    display: grid;
+    grid-template-columns: repeat(4, 40px);
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.minigame-card {
+    width: 40px;
+    height: 40px;
+    background-color: #007bff;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: white;
+}
+
+.minigame-card.flipped {
+    background-color: #28a745;
+}
+
+.tictactoe-board {
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    gap: 5px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.tictactoe-cell {
+    width: 60px;
+    height: 60px;
+    background-color: #e9ecef;
+    border: 2px solid #adb5bd;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+    cursor: pointer;
+}
+
+.tictactoe-cell:hover {
+    background-color: #d3d7db;
+}
+
+.reaction-game-board {
+    width: 200px;
+    height: 200px;
+    background-color: #e9ecef;
+    border-radius: 8px;
+    position: relative;
+    margin: 0 auto 15px;
+}
+
+.reaction-target {
+    width: 30px;
+    height: 30px;
+    background-color: #dc3545;
+    border-radius: 50%;
+    position: absolute;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sequence-game-board {
+    display: grid;
+    grid-template-columns: repeat(2, 80px);
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.sequence-button {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.sequence-button.red {
+    background-color: #dc3545;
+}
+
+.sequence-button.green {
+    background-color: #28a745;
+}
+
+.sequence-button.blue {
+    background-color: #007bff;
+}
+
+.sequence-button.yellow {
+    background-color: #ffc107;
+}
+
+.sequence-button.active {
+    opacity: 0.5;
+}
+
+@media (max-width: 600px) {
+    .tamagotchi-container {
+        width: 90%;
+        max-width: 340px;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.3em;
+    }
+
+    .pet-image {
+        font-size: 3.5em;
+    }
+
+    .status-item {
+        font-size: 0.8em;
+    }
+
+    .progress-bar {
+        width: 85px;
+        height: 7px;
+    }
+
+    .action-button {
+        padding: 7px 10px;
+        font-size: 0.8em;
+        max-width: 100px;
+    }
+
+    .game-button {
+        padding: 7px 10px;
+        font-size: 0.7em;
+        max-width: 100px;
+    }
+
+    .notifications-container {
+        width: 180px;
+        height: 180px;
+    }
+
+    .notifications-container h2 {
+        font-size: 1em;
+    }
+
+    .notification {
+        font-size: 0.7em;
+        padding: 6px;
+    }
+
+    .modal-content {
+        padding: 15px;
+        width: 90%;
+        max-width: 280px;
+    }
+
+    .modal-content .action-button {
+        max-width: 200px;
+    }
+
+    .minigame-board {
+        grid-template-columns: repeat(4, 35px);
+    }
+
+    .minigame-card {
+        width: 35px;
+        height: 35px;
+        font-size: 1.2em;
+    }
+
+    .tictactoe-board {
+        grid-template-columns: repeat(3, 50px);
+    }
+
+    .tictactoe-cell {
+        width: 50px;
+        height: 50px;
+        font-size: 1.8em;
+    }
+
+    .reaction-game-board {
+        width: 180px;
+        height: 180px;
+    }
+
+    .reaction-target {
+        width: 25px;
+        height: 25px;
+    }
+
+    .sequence-game-board {
+        grid-template-columns: repeat(2, 70px);
+    }
+
+    .sequence-button {
+        width: 70px;
+        height: 70px;
+    }
+}

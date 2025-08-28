@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Tamagotchi Virtual</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="notifications-container">
+        <h2>Notificações</h2>
+        <div id="notifications-list" class="notifications-list"></div>
+    </div>
+    <div class="tamagotchi-container">
+        <h1>Meu Tamagotchi Virtual</h1>
+
+        <div class="tamagotchi-display">
+            <div id="pet-mood" class="pet-mood">😊</div>
+            <div id="pet-image" class="pet-image">🥚</div>
+            <p id="pet-name" class="pet-name">Ovo</p>
+        </div>
+
+        <div class="status-panel">
+            <div class="status-item">
+                <span class="status-icon">🍔</span>
+                Fome: <div class="progress-bar"><div id="hunger-bar" class="progress"></div></div>
+                <span id="status-hunger" class="status-value">100%</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">😊</span>
+                Felicidade: <div class="progress-bar"><div id="happiness-bar" class="progress"></div></div>
+                <span id="status-happiness" class="status-value">100%</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">⚡</span>
+                Energia: <div class="progress-bar"><div id="energy-bar" class="progress"></div></div>
+                <span id="status-energy" class="status-value">100%</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">🧼</span>
+                Higiene: <div class="progress-bar"><div id="cleanliness-bar" class="progress"></div></div>
+                <span id="status-cleanliness" class="status-value">100%</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">🎂</span>
+                Idade: <span id="status-age" class="status-value">0 dias</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">❤️</span>
+                Saúde: <div class="progress-bar"><div id="health-bar" class="progress"></div></div>
+                <span id="status-health" class="status-value">100%</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">💰</span>
+                Moedas: <span id="status-coins" class="status-value">0</span>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button id="action-feed" class="action-button">🍔 Alimentar</button>
+            <button id="action-play" class="action-button">⚽ Brincar</button>
+            <button id="action-sleep" class="action-button">😴 Dormir</button>
+            <button id="action-clean" class="action-button">🧼 Limpar</button>
+            <button id="action-use-potion" class="action-button">🧪 Usar Poção</button>
+            <button id="action-visit" class="action-button">👥 Visitar Amigo</button>
+        </div>
+
+        <div class="game-controls">
+            <button id="save-game-btn" class="game-button secondary">💾 Salvar Jogo</button>
+            <button id="load-game-btn" class="game-button secondary">📂 Carregar Jogo</button>
+            <button id="reset-game-btn" class="game-button danger">🔄 Reiniciar Jogo</button>
+            <button id="shop-btn" class="game-button secondary">🛒 Loja</button>
+            <button id="achievements-btn" class="game-button secondary">🏆 Conquistas</button>
+            <button id="theme-toggle" class="game-button secondary">🌙 Alternar Tema</button>
+        </div>
+
+        <div id="name-modal" class="modal">
+            <div class="modal-content">
+                <p>Digite o nome do seu Tamagotchi:</p>
+                <input type="text" id="name-input" maxlength="15">
+                <button id="submit-name-btn" class="action-button">Confirmar</button>
+            </div>
+        </div>
+
+        <div id="shop-modal" class="modal">
+            <div class="modal-content">
+                <h2>Loja</h2>
+                <p>Moedas: <span id="shop-coins">0</span></p>
+                <button id="buy-health-potion-btn" class="action-button">Poção de Saúde (20 moedas)</button>
+                <button id="buy-energy-potion-btn" class="action-button">Poção de Energia (20 moedas)</button>
+                <button id="buy-happiness-potion-btn" class="action-button">Poção de Felicidade (20 moedas)</button>
+                <button id="close-shop-btn" class="action-button">Fechar</button>
+            </div>
+        </div>
+
+        <div id="potion-select-modal" class="modal">
+            <div class="modal-content">
+                <h2>Escolher Poção</h2>
+                <p>Selecione uma poção para usar:</p>
+                <button id="use-health-potion-btn" class="action-button">Poção de Saúde (<span id="health-potion-count">0</span>)</button>
+                <button id="use-energy-potion-btn" class="action-button">Poção de Energia (<span id="energy-potion-count">0</span>)</button>
+                <button id="use-happiness-potion-btn" class="action-button">Poção de Felicidade (<span id="happiness-potion-count">0</span>)</button>
+                <button id="close-potion-select-btn" class="action-button">Fechar</button>
+            </div>
+        </div>
+
+        <div id="game-select-modal" class="modal">
+            <div class="modal-content">
+                <h2>Escolher Jogo</h2>
+                <p>Selecione um jogo para brincar:</p>
+                <button id="play-memory-btn" class="action-button">Jogo da Memória</button>
+                <button id="play-tictactoe-btn" class="action-button">Jogo da Velha</button>
+                <button id="play-number-guess-btn" class="action-button">Adivinhação de Número</button>
+                <button id="play-reaction-btn" class="action-button">Jogo de Reação</button>
+                <button id="play-sequence-btn" class="action-button">Jogo de Sequência</button>
+                <button id="close-game-select-btn" class="action-button">Fechar</button>
+            </div>
+        </div>
+
+        <div id="achievements-modal" class="modal">
+            <div class="modal-content">
+                <h2>Conquistas</h2>
+                <ul id="achievements-list"></ul>
+                <button id="close-achievements-btn" class="action-button">Fechar</button>
+            </div>
+        </div>
+
+        <div id="memory-game-modal" class="modal">
+            <div class="modal-content">
+                <h2>Jogo da Memória</h2>
+                <p>Tempo restante: <span id="memory-game-timer">30</span>s</p>
+                <div id="memory-game-board" class="minigame-board"></div>
+                <button id="close-memory-game-btn" class="action-button">Fechar</button>
+            </div>
+        </div>
+
+        <div id="tictactoe-game-modal" class="modal">
+            <div class="modal-content">
+                <h2>Jogo da Velha</h2>
+                <p>Sua vez (X)</p>
+                <div id="tictactoe-game-board" class="tictactoe-board"></div>
+                <button id="close-tictactoe-game-btn" class="action-button">Fechar</button>
+            </div>
+        </div>
+
+        <div id="number-guess-modal" class="modal">
+            <div class="modal-content">
+                <h2>Adivinhe o Número</h2>
+                <p>Tentativas restantes: <span id="number-guess-attempts">3</span></p>
+                <p>Digite um número de 1 a 10:</p>
+                <input type="number" id="number-guess-input" min="1" max="10">
+                <button id="submit-number-guess-btn" class="action-button">Adivinhar</button>
+                <button id="close-number-guess-btn" class="action-button">Fechar</button>
+            </div>
+        </div>
+
+        <div id="reaction-game-modal" class="modal">
+            <div class="modal-content">
+                <h2>Jogo de Reação</h2>
+                <p>Clique no alvo o mais rápido possível!</p>
+                <p>Tempo restante: <span id="reaction-game-timer">2</span>s</p>
+                <div id="reaction-game-board" class="reaction-game-board">
+                    <div id="reaction-target" class="reaction-target"></div>
+                </div>
+                <button id="close-reaction-game-btn" class="action-button">Fechar</button>
+            </div>
+        </div>
+
+        <div id="sequence-game-modal" class="modal">
+            <div class="modal-content">
+                <h2>Jogo de Sequência</h2>
+                <p>Repita a sequência de cores!</p>
+                <p>Nível: <span id="sequence-game-level">1</span></p>
+                <div id="sequence-game-board" class="sequence-game-board">
+                    <div class="sequence-button red" data-color="red"></div>
+                    <div class="sequence-button green" data-color="green"></div>
+                    <div class="sequence-button blue" data-color="blue"></div>
+                    <div class="sequence-button yellow" data-color="yellow"></div>
+                </div>
+                <button id="close-sequence-game-btn" class="action-button">Fechar</button>
+            </div>
+        </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/service-worker.js');
+        }
+    </script>
+</body>
+</html>
